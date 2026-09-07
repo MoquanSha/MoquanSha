@@ -1,100 +1,67 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=230&color=0:006d77,48:2f6690,100:a94c2b&text=Moquan%20Sha%20%2F%20%E6%B2%99%E6%BC%A0%E6%B3%89&fontColor=ffffff&fontSize=44&fontAlignY=44&desc=Robotics%20%C2%B7%20Embodied%20AI%20Safety%20%C2%B7%20Simulation&descAlignY=64&descSize=18&animation=fadeIn" alt="Moquan Sha profile header" />
+<img src="./assets/hero.svg" alt="Moquan Sha — embodied AI systems" width="100%" />
+
+<h1>Moquan Sha · 沙漠泉</h1>
+
+<p><strong>Embodied AI Systems · Failure Recovery · Simulation → Robot</strong></p>
 
 <p>
-  <a href="https://moquansha.github.io/personal_website_md/"><img alt="Portfolio" src="https://img.shields.io/badge/Explore%20my%20homepage-006d77?style=for-the-badge&logo=githubpages&logoColor=white"></a>
-  <a href="mailto:moquan_sha@seu.edu"><img alt="Email" src="https://img.shields.io/badge/Email-a94c2b?style=for-the-badge&logo=gmail&logoColor=white"></a>
-  <a href="https://github.com/MoquanSha"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-MoquanSha-172025?style=for-the-badge&logo=github&logoColor=white"></a>
-</p>
-
-<p>
-  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=MoquanSha&style=flat-square&color=006d77">
-  <img alt="Focus" src="https://img.shields.io/badge/Focus-Embodied%20AI%20Safety-2f6690?style=flat-square">
-  <img alt="Workflow" src="https://img.shields.io/badge/Workflow-Simulation%20to%20Robot-a94c2b?style=flat-square">
+  <a href="https://github.com/MoquanSha/embodied-model-architecture-atlas">Research atlas</a>
+  · <a href="mailto:moquan_sha@seu.edu">Email</a>
+  · <a href="https://github.com/MoquanSha">GitHub</a>
 </p>
 
 </div>
 
-About Me
-I am an undergraduate at Southeast University working around robotics, embodied AI safety, robot simulation, and embedded AI systems. I like projects where model behavior is not just impressive, but also testable, inspectable, and connected to real engineering constraints.
-My current work sits between three questions:
-How can we evaluate vision-language-action models beyond ordinary task success?
-How can simulation workflows make robot policy failures easier to reproduce and debug?
-How can AI models move from research code toward robot-side or embedded deployment?
-Research Interests
-Direction	What I Care About
-Embodied AI Safety	Diagnostic benchmarks, safety categories, constraint violations, unsafe success cases
-Robot Simulation	MuJoCo, IsaacLab, Sim2Sim validation, policy rollout traces, stability debugging
-Robot Systems	ROS 2 perception, navigation checks, service-robot task integration
-Embedded AI	Edge inference, RK3588-oriented deployment, sensing and communication loops
+> I care about what a robot does after the first failure.
 
-Long-term Vision
-I want to build robot systems that are not only capable, but also measurable and safer to deploy in the physical world. My long-term goal is to turn vague safety concerns into reproducible tests, interpretable failures, and practical feedback loops for better robot learning systems.
-Featured Case Studies
-<table>
-  <tr>
-    <td width="50%">
-      <h3><a href="https://moquansha.github.io/personal_website_md/projects/safebench-vla/">ForesightSafety-VLA / SafeBench-VLA</a></h3>
-      <p><strong>Embodied AI safety benchmark</strong></p>
-      <p>Diagnostic VLA evaluation with safety taxonomy, executable constraints, adversarial variation, and process-level risk metrics.</p>
-      <p><code>RoboTwin</code> <code>BEHAVIOR-1K</code> <code>VLA</code> <code>Safety</code></p>
-    </td>
-    <td width="50%">
-      <h3><a href="https://moquansha.github.io/personal_website_md/projects/whole-body-tracking/">Whole-body Tracking / MuJoCo Sim2Sim</a></h3>
-      <p><strong>Robot simulation workflow</strong></p>
-      <p>IsaacLab-to-MuJoCo validation path for exported policies, rollout traces, controller tuning, and stability debugging.</p>
-      <p><code>MuJoCo</code> <code>IsaacLab</code> <code>ROS 2</code> <code>ONNX</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3><a href="https://moquansha.github.io/personal_website_md/projects/embedded-super-resolution/">Real-ESRGAN Embedded Super-Resolution</a></h3>
-      <p><strong>Embedded AI deployment</strong></p>
-      <p>Blind image restoration research connected with degradation modeling, quality evaluation, and RK3588-oriented deployment.</p>
-      <p><code>Real-ESRGAN</code> <code>RKNN</code> <code>RK3588</code> <code>PSNR/SSIM</code></p>
-    </td>
-    <td width="50%">
-      <h3><a href="https://moquansha.github.io/personal_website_md/projects/robocup-service-robot/">RoboCup Service Robot</a></h3>
-      <p><strong>ROS 2 robot integration</strong></p>
-      <p>YOLOv5 perception, waypoint navigation checks, image capture, and scenario-level service robot integration.</p>
-      <p><code>ROS 2</code> <code>YOLOv5</code> <code>Python</code> <code>C++</code></p>
-    </td>
-  </tr>
-</table>
+### About
 
-<p align="center">
-  <a href="https://moquansha.github.io/personal_website_md/projects/esp8266-mqtt-control/">
-    <img alt="ESP8266 MQTT Control Unit" src="https://img.shields.io/badge/Also%20building-ESP8266%20MQTT%20Control%20Unit-006d77?style=for-the-badge">
-  </a>
-</p>
+I am an undergraduate at **Southeast University** with a double bachelor's background in **Information Engineering and English**. My work sits between embodied intelligence, robotics, and reliable intelligent systems.
 
-Languages And Tools
-<div align="center">
+I like the complete loop from human intent to physical execution: planning, skill orchestration, world-state tracking, feedback, failure diagnosis, recovery, and verification. I want robot behavior to be useful in the real world and legible when it breaks.
 
-<img src="https://skillicons.dev/icons?i=python,cpp,c,matlab,pytorch,opencv,ros,linux,git,github,vscode,latex,arduino" alt="Languages and tools" />
+### Current focus
 
-</div>
+```text
+Task intent → World state → Skill execution → Feedback
+                  ↑                         ↓
+            Verification ← Recovery ← Failure diagnosis
+```
 
-Robotics and AI: ROS 2, MuJoCo, IsaacLab, RoboTwin, PyTorch, ONNX, YOLOv5
-Embedded and deployment: ESP8266, STM32-style development, MQTT/TCP, MicroPython, RKNN-Toolkit2
-Workflow: Git, Linux, LaTeX, experiment logging, case-study writing
-GitHub Snapshot
-<div align="center">
+My current direction is **failure-driven long-horizon robot learning**. I am exploring how a robot can detect that execution has gone off course, estimate whether recovery is possible, choose a recovery action, and verify that the nominal policy can continue.
 
-<img height="165" alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=MoquanSha&show_icons=true&hide_border=true&rank_icon=github&theme=default" />
-<img height="165" alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MoquanSha&layout=compact&hide_border=true&theme=default" />
+### Selected work
 
+| Project | What it represents |
+| --- | --- |
+| **ForesightSafety-VLA** | A diagnostic safety benchmark for vision-language-action models, with a safety taxonomy, RoboTwin scenarios, executable constraints, and process-level risk metrics. **Accepted as a contributed paper at IROS 2026.** |
+| **Learning to Hand Back** | An ongoing research direction on returning a failed state to a region where a specified nominal VLA can continue. |
+| **Humanoid Sim2Sim** | Whole-body tracking across IsaacLab and MuJoCo, including ONNX export, DoF alignment, joint-order checks, rollout inspection, and PD debugging. |
+| **RoboCup Service Robot** | Sixth place in the service-robot track, with YOLOv5 data work, ROS 2 control nodes, waypoint navigation, and system integration. |
+| **Embedded Super-Resolution** | Blind image restoration connected to degradation modeling, quality evaluation, and RK3588-oriented deployment. |
+| **IoT Control Unit** | ESP8266/Arduino C++, current sensing, charging-state detection, MQTT, and cloud-device control. |
 
-<img alt="GitHub streak" src="https://streak-stats.demolab.com?user=MoquanSha&hide_border=true&date_format=%5BY.%5Dn.j&mode=weekly" />
+### Toolbox
 
-</div>
+**Build** · `Python` `C++` `PyTorch` `OpenCV`<br>
+**Robot** · `ROS 2` `MuJoCo` `IsaacLab` `RoboTwin` `ONNX`<br>
+**Systems** · `MQTT` `ESP8266` `embedded debugging` `edge inference`<br>
+**Evaluate** · `rollout traces` `safety metrics` `failure analysis` `experiment logging`
 
-Connect
+### Beyond the lab
+
+I also build small tools, maintain a structured embodied-AI reading workflow, and enjoy translating messy experiments into clear, reproducible case studies. My background in English helps me move between implementation, technical writing, and collaboration.
+
+### Connect
+
+I am open to conversations around long-horizon robot learning, recovery, evaluation, simulation-to-robot workflows, and reliable deployment.
+
 <p>
-  <a href="https://moquansha.github.io/personal_website_md/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-006d77?style=flat-square&logo=githubpages&logoColor=white"></a>
-  <a href="mailto:moquan_sha@seu.edu"><img alt="Email" src="https://img.shields.io/badge/Email-a94c2b?style=flat-square&logo=gmail&logoColor=white"></a>
+  <a href="https://github.com/MoquanSha/embodied-model-architecture-atlas"><img alt="Research atlas" src="https://img.shields.io/badge/Research%20atlas-0B7285?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="mailto:moquan_sha@seu.edu"><img alt="Email" src="https://img.shields.io/badge/Email-C85C3A?style=flat-square&logo=gmail&logoColor=white"></a>
   <a href="https://github.com/MoquanSha"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-172025?style=flat-square&logo=github&logoColor=white"></a>
 </p>
 
-"Make robot behavior measurable before calling it reliable."
+<sub>Make robot behavior measurable before calling it reliable.</sub>
