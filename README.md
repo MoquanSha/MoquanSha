@@ -54,6 +54,8 @@ My current direction is **failure-driven long-horizon robot learning**. I am exp
 
 I also build small tools, maintain a structured embodied-AI reading workflow, and enjoy translating messy experiments into clear, reproducible case studies. My background in English helps me move between implementation, technical writing, and collaboration.
 
+For research-work habits, I also keep a Chinese translation of the [MAPS Must-Read handbook](https://moquansha.github.io/MAPS-Must-Read-zh/).
+
 ### Connect
 
 I am open to conversations around long-horizon robot learning, recovery, evaluation, simulation-to-robot workflows, and reliable deployment.
