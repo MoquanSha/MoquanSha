@@ -1,131 +1,322 @@
-<svg width="1200" height="312" viewBox="0 0 1200 312" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hero-light-title hero-light-desc">
-  <title id="hero-light-title">Moquan Sha — Embodied AI Systems and Failure Recovery</title>
-  <desc id="hero-light-desc">Editorial overview of Moquan Sha's work in embodied AI systems alongside a closed-loop execution diagram connecting task state, self-checking nominal skills, postcondition gates, failure diagnosis, policy-aware recovery, and verified continuation.</desc>
+<svg width="1200" height="464" viewBox="0 0 1200 464" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plate01-title plate01-desc">
+  <title id="plate01-title">Moquan Sha — Embodied AI Systems &amp; Closed-Loop Recovery Telemetry Console</title>
+  <desc id="plate01-desc">Light-theme precision robotics telemetry console for Moquan Sha, featuring an animated phase-space nominal manifold, live state-vector recovery particle, SO(3) pose reticle, and Lyapunov drift oscilloscope.</desc>
 
   <defs>
-    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.85" fill="#2D3142" fill-opacity="0.10"/>
+    <linearGradient id="paper-bg" x1="0" y1="0" x2="1200" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF9F5"/>
+      <stop offset="55%" stop-color="#F6F6F2"/>
+      <stop offset="100%" stop-color="#EFF2F6"/>
+    </linearGradient>
+
+    <linearGradient id="manifold-tube" x1="556" y1="145" x2="1144" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.06"/>
+      <stop offset="50%" stop-color="#1D4ED8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <radialGradient id="recovery-field" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(862 246) rotate(-6) scale(195 76)">
+      <stop offset="0%" stop-color="#D9381E" stop-opacity="0.10"/>
+      <stop offset="70%" stop-color="#D9381E" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#D9381E" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="minor-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0F172A" stroke-opacity="0.035" stroke-width="0.7"/>
     </pattern>
-    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#4F5D75"/>
+    <pattern id="major-grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#minor-grid)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#0F172A" stroke-opacity="0.07" stroke-width="0.9"/>
+    </pattern>
+
+    <marker id="arr-blue" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 Z" fill="#1D4ED8"/>
     </marker>
-    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#BF4520"/>
+    <marker id="arr-red" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 Z" fill="#D9381E"/>
     </marker>
-    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#2E5AA8"/>
+    <marker id="arr-teal" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 Z" fill="#0F766E"/>
     </marker>
+
+    <!-- Full Closed-Loop Particle Path: s0 -> t_fail -> s_fail -> s_handback -> g* -->
+    <path id="particle-loop" d="M 572 172 C 636 164, 692 165, 748 172 C 774 178, 788 220, 818 250 C 874 278, 934 246, 956 167 C 1018 160, 1072 164, 1126 162"/>
+
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif; }
+      .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      @keyframes flowDash {
+        from { stroke-dashoffset: 220; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes blinkLed {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.25; }
+      }
+      @keyframes sweepScan {
+        0%   { transform: translateX(0px); opacity: 0; }
+        12%  { opacity: 0.75; }
+        88%  { opacity: 0.75; }
+        100% { transform: translateX(576px); opacity: 0; }
+      }
+      .flow-nom { stroke-dasharray: 9 7; animation: flowDash 6s linear infinite; }
+      .flow-rec { stroke-dasharray: 11 7; animation: flowDash 4s linear infinite; }
+      .led-live { animation: blinkLed 2.1s ease-in-out infinite; }
+      .led-alt  { animation: blinkLed 1.6s ease-in-out 0.8s infinite; }
+      .scope-scan { animation: sweepScan 5.2s linear infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-nom, .flow-rec, .led-live, .led-alt, .scope-scan { animation: none; }
+      }
+    </style>
   </defs>
 
-  <!-- Light Editorial Paper Ground -->
-  <rect x="0" y="0" width="1200" height="312" rx="8" fill="#F5F5F3"/>
-  <rect x="0" y="0" width="1200" height="312" rx="8" fill="url(#dots)" opacity="0.55"/>
-  <rect x="0.5" y="0.5" width="1199" height="311" rx="8" fill="none" stroke="#D8DCE3" stroke-width="1"/>
+  <!-- ==================== 0. PRECISION CHASSIS & VERNIER RULER ==================== -->
+  <rect x="0" y="0" width="1200" height="464" rx="12" fill="url(#paper-bg)"/>
+  <rect x="0" y="0" width="1200" height="464" rx="12" fill="url(#major-grid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="462.5" rx="11.25" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="10" y="10" width="1180" height="444" rx="7" fill="none" stroke="#0F172A" stroke-opacity="0.10" stroke-width="0.9"/>
 
-  <!-- Left Column: Identity & Research Thesis -->
-  <g>
-    <!-- Affiliation Eyebrow -->
-    <rect x="44" y="36" width="336" height="22" rx="3" fill="#FFFFFF" stroke="#D8DCE3" stroke-width="0.9"/>
-    <rect x="52" y="44" width="6" height="6" rx="1" fill="#BF4520"/>
-    <text x="66" y="50.5" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.07em">SEU (IE + ENG) · HKUST(GZ) PAIRS · PREV. CASIA</text>
+  <!-- Top & Bottom Telemetry Chrome Bars -->
+  <rect x="10" y="10" width="1180" height="30" rx="6" fill="#FFFFFF" fill-opacity="0.65"/>
+  <line x1="10" y1="40" x2="1190" y2="40" stroke="#0F172A" stroke-opacity="0.12" stroke-width="0.9"/>
+  <line x1="10" y1="426" x2="1190" y2="426" stroke="#0F172A" stroke-opacity="0.12" stroke-width="0.9"/>
 
-    <!-- Name & Subtitle -->
-    <text x="44" y="102" fill="#1F2430" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'PingFang SC', 'Songti SC', serif" font-size="33" font-weight="700" letter-spacing="-0.01em">Moquan Sha · 沙漠泉</text>
-    <text x="44" y="130" fill="#BF4520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Embodied AI Systems · Failure Recovery · Sim-to-Real</text>
-
-    <!-- Core Thesis Callout -->
-    <line x1="46" y1="152" x2="46" y2="204" stroke="#2D3142" stroke-width="2.4"/>
-    <text x="60" y="168" fill="#2D3142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Building embodied agents that detect execution deviation,</text>
-    <text x="60" y="190" fill="#4F5D75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5">recover with policy awareness, and verify continuation.</text>
-
-    <!-- Bottom Milestone Hairline & Strip -->
-    <line x1="44" y1="240" x2="472" y2="240" stroke="#2D3142" stroke-opacity="0.14" stroke-width="1"/>
-    <text x="44" y="264" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" letter-spacing="0.02em">IROS 2026 Accepted  ·  RSS 2027 Subm.  ·  RRC 2026 2nd</text>
-    <text x="44" y="284" fill="#5A6580" font-family="Georgia, 'Iowan Old Style', serif" font-size="12" font-style="italic">“What a robot does after the first failure.”</text>
+  <!-- Vernier Millimeter Ruler Ticks along Top Sub-Rail (y=40..45) -->
+  <g stroke="#0F172A" stroke-opacity="0.22" stroke-width="0.8">
+    <path d="M100 40v6 M200 40v6 M300 40v6 M400 40v6 M500 40v6 M600 40v6 M700 40v6 M800 40v6 M900 40v6 M1000 40v6 M1100 40v6"/>
+    <path d="M50 40v3.5 M150 40v3.5 M250 40v3.5 M350 40v3.5 M450 40v3.5 M550 40v3.5 M650 40v3.5 M750 40v3.5 M850 40v3.5 M950 40v3.5 M1050 40v3.5 M1150 40v3.5"/>
+  </g>
+  <g class="mono" font-size="7" fill="#94A3B8">
+    <text x="103" y="48">0100</text>
+    <text x="303" y="48">0300</text>
+    <text x="603" y="48">0600</text>
+    <text x="903" y="48">0900</text>
+    <text x="1103" y="48">1100</text>
   </g>
 
-  <!-- Editorial Column Hairline Divider -->
-  <line x1="504" y1="28" x2="504" y2="284" stroke="#2D3142" stroke-opacity="0.12" stroke-width="1"/>
+  <!-- Top Telemetry Status Bar -->
+  <circle cx="28" cy="25" r="3.8" fill="#D9381E" class="led-live"/>
+  <circle cx="40" cy="25" r="3.8" fill="#0F766E" class="led-alt"/>
+  <text x="54" y="28.5" class="mono" font-size="9.5" font-weight="700" fill="#0F172A" letter-spacing="0.11em">SYS.PLATE // 01 — EMBODIED AUTONOMY &amp; RECOVERY CONSOLE</text>
+  <text x="532" y="28.5" class="mono" font-size="9" fill="#64748B" letter-spacing="0.09em">REV 2026.12 · MODE: FAIL-CLOSED · LATENCY: REALTIME</text>
 
-  <!-- Right Column: Closed-Loop Execution & Recovery Schematic -->
-  <!-- Section Header -->
-  <text x="536" y="44" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.14em">CLOSED-LOOP EXECUTION &amp; RECOVERY HARNESS</text>
+  <!-- Top-Right Redundant Barcode & Serial Stamp -->
+  <g transform="translate(996, 16)">
+    <path d="M0 2v16 M3 2v16 M5 2v16 M9 2v16 M11 2v16 M15 2v16 M19 2v16 M21 2v16 M24 2v16 M28 2v16 M30 2v16 M35 2v16 M38 2v16 M40 2v16 M44 2v16" stroke="#0F172A" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="52" y="9" class="mono" font-size="7.5" font-weight="700" fill="#0F172A" letter-spacing="0.08em">SN // MQS-2027-PHD</text>
+    <text x="52" y="18" class="mono" font-size="7.5" fill="#64748B" letter-spacing="0.06em">CLASS-A RF · VERIFIED</text>
+  </g>
 
-  <!-- 1. Orthogonal Connectors (drawn before nodes) -->
-  <!-- Node 1 -> Node 2 (Nominal) -->
-  <line x1="708" y1="92" x2="760" y2="92" stroke="#4F5D75" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <!-- Node 2 -> Node 3 (Nominal) -->
-  <line x1="940" y1="92" x2="992" y2="92" stroke="#4F5D75" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <!-- Node 3 -> Node 4 (Deviation trigger, dashed coral downward) -->
-  <line x1="1076" y1="124" x2="1076" y2="192" stroke="#BF4520" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
-  <!-- Node 4 -> Node 5 (Diagnosis to Recovery) -->
-  <line x1="992" y1="224" x2="940" y2="224" stroke="#BF4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
-  <!-- Node 5 -> Node 6 (Recovery to Verification) -->
-  <line x1="760" y1="224" x2="708" y2="224" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
-  <!-- Node 6 -> Node 1 (Verified handoff upward) -->
-  <line x1="622" y1="192" x2="622" y2="124" stroke="#2E5AA8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+  <!-- Corner Fiducial Crosshairs -->
+  <g stroke="#0F172A" stroke-opacity="0.35" stroke-width="1">
+    <path d="M20 56 H30 M25 51 V61"/>
+    <path d="M1170 56 H1180 M1175 51 V61"/>
+    <path d="M20 412 H30 M25 407 V417"/>
+    <path d="M1170 412 H1180 M1175 407 V417"/>
+  </g>
 
-  <!-- 2. Connector Labels on Opaque Paper Masks (>=8px clear of strokes & boxes) -->
-  <rect x="996" y="152" width="72" height="16" rx="2" fill="#F5F5F3"/>
-  <text x="1032" y="163" fill="#BF4520" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" text-anchor="middle" letter-spacing="0.06em">DEVIATION</text>
+  <!-- ==================== 1. LEFT COLUMN: IDENTITY + REDUNDANT SPEC HUD ==================== -->
+  <g>
+    <!-- Dossier Header Chip -->
+    <rect x="40" y="64" width="436" height="24" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="40" y="64" width="5" height="24" rx="1" fill="#0F172A"/>
+    <text x="54" y="79.5" class="mono" font-size="9" font-weight="700" fill="#0F172A" letter-spacing="0.08em">DOSSIER // SEU (IE + ENG) · HKUST(GZ) PAIRS · PREV. CASIA</text>
+    <text x="466" y="79.5" class="mono" font-size="8.5" font-weight="700" fill="#0F766E" text-anchor="end">[ACTIVE]</text>
 
-  <rect x="630" y="152" width="76" height="16" rx="2" fill="#F5F5F3"/>
-  <text x="668" y="163" fill="#2E5AA8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" text-anchor="middle" letter-spacing="0.06em">HAND BACK</text>
+    <!-- Monumental Name -->
+    <text x="38" y="138" class="sans" font-size="45" font-weight="800" fill="#0F172A" letter-spacing="-0.035em">MOQUAN SHA</text>
+    <text x="368" y="135" class="serif" font-size="24" font-weight="600" fill="#334155" letter-spacing="0.04em">沙漠泉</text>
 
-  <!-- 3. Nodes (4px grid, opaque paper masks, rectangular tags rx=2) -->
-  <!-- Node 1: Task & State (x=536, y=60, w=172, h=64) -->
-  <rect x="536" y="60" width="172" height="64" rx="6" fill="#FFFFFF" stroke="#5A6580" stroke-width="1"/>
-  <rect x="544" y="68" width="36" height="12" rx="2" fill="none" stroke="#5A6580" stroke-opacity="0.45" stroke-width="0.8"/>
-  <text x="562" y="77" fill="#5A6580" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.08em">INPUT</text>
-  <text x="622" y="99" fill="#2D3142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Task &amp; State</text>
-  <text x="622" y="115" fill="#5A6580" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle">intent · world obs</text>
+    <!-- Role Classification Line -->
+    <text x="40" y="164" class="mono" font-size="11" font-weight="700" fill="#D9381E" letter-spacing="0.07em">EMBODIED AI SYSTEMS  //  FAILURE RECOVERY  //  SIM-TO-REAL</text>
 
-  <!-- Node 2: Nominal Skill / VLA (x=760, y=60, w=180, h=64) -->
-  <rect x="760" y="60" width="180" height="64" rx="6" fill="#FFFFFF" stroke="#2D3142" stroke-width="1"/>
-  <rect x="768" y="68" width="40" height="12" rx="2" fill="none" stroke="#2D3142" stroke-opacity="0.40" stroke-width="0.8"/>
-  <text x="788" y="77" fill="#2D3142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.08em">POLICY</text>
-  <text x="850" y="99" fill="#2D3142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Nominal Skill / VLA</text>
-  <text x="850" y="115" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle">self-checking action</text>
+    <!-- Research Manifesto Plate -->
+    <rect x="40" y="182" width="436" height="86" rx="5" fill="#FFFFFF" fill-opacity="0.90" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="40" y1="182" x2="40" y2="268" stroke="#D9381E" stroke-width="3.2"/>
+    <text x="466" y="196" class="mono" font-size="7.5" fill="#94A3B8" text-anchor="end">THESIS.01</text>
+    <text x="56" y="207" class="serif" font-size="15" font-style="italic" fill="#475569">“Most robot demos are engineered for the first rollout.</text>
+    <text x="56" y="230" class="sans" font-size="13.8" font-weight="700" fill="#0F172A">I build the closed-loop harness for everything that</text>
+    <text x="56" y="251" class="sans" font-size="13.8" font-weight="700" fill="#0F172A">happens the instant reality breaks the plan.”</text>
 
-  <!-- Node 3: Postcondition Gate (x=992, y=60, w=168, h=64) -->
-  <rect x="992" y="60" width="168" height="64" rx="6" fill="#FFFFFF" stroke="#2D3142" stroke-width="1"/>
-  <rect x="1000" y="68" width="36" height="12" rx="2" fill="none" stroke="#2D3142" stroke-opacity="0.40" stroke-width="0.8"/>
-  <text x="1018" y="77" fill="#2D3142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.08em">GATE</text>
-  <text x="1076" y="99" fill="#2D3142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Postcondition</text>
-  <text x="1076" y="115" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle">pass → next skill</text>
+    <!-- Mathematical Control Law Box -->
+    <rect x="40" y="280" width="436" height="52" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="40" y="280" width="436" height="17" rx="3" fill="#F1F5F9"/>
+    <text x="50" y="291.5" class="mono" font-size="8" font-weight="700" fill="#475569" letter-spacing="0.10em">FORMAL EXECUTION CONTRACT // AGENT HARNESS</text>
+    <text x="466" y="291.5" class="mono" font-size="8" fill="#1D4ED8" text-anchor="end">EQ. (1)</text>
+    <text x="258" y="319" class="mono" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">s_t ∉ Ω(π₀)  ──▶  π_rec(a | s_t)  ──▶  Verify(s′ ∈ Dom(π₀))</text>
 
-  <!-- Node 4: Diagnose Failure (x=992, y=192, w=168, h=64) -->
-  <rect x="992" y="192" width="168" height="64" rx="6" fill="#FFFFFF" stroke="#4F5D75" stroke-width="1"/>
-  <rect x="1000" y="200" width="36" height="12" rx="2" fill="none" stroke="#4F5D75" stroke-opacity="0.45" stroke-width="0.8"/>
-  <text x="1018" y="209" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.08em">DIAG</text>
-  <text x="1076" y="231" fill="#2D3142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Diagnose Failure</text>
-  <text x="1076" y="247" fill="#5A6580" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle">recoverability est.</text>
+    <!-- Redundant Subsystem Status LED Matrix (4×2 Hardware Readout) -->
+    <g transform="translate(40, 344)">
+      <rect x="0" y="0" width="436" height="64" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <line x1="0" y1="32" x2="436" y2="32" stroke="#E2E8F0" stroke-width="0.9"/>
+      <line x1="218" y1="0" x2="218" y2="64" stroke="#E2E8F0" stroke-width="0.9"/>
 
-  <!-- Node 5: Policy-Aware Recovery (Focal Node: x=760, y=192, w=180, h=64) -->
-  <rect x="760" y="192" width="180" height="64" rx="6" fill="#FFFFFF"/>
-  <rect x="760" y="192" width="180" height="64" rx="6" fill="#BF4520" fill-opacity="0.07" stroke="#BF4520" stroke-width="1.2"/>
-  <rect x="768" y="200" width="48" height="12" rx="2" fill="none" stroke="#BF4520" stroke-opacity="0.55" stroke-width="0.8"/>
-  <text x="792" y="209" fill="#BF4520" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.08em">RECOVER</text>
-  <text x="850" y="231" fill="#111111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Policy Recovery</text>
-  <text x="850" y="247" fill="#BF4520" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle">restore nominal region</text>
+      <!-- Cell 1 -->
+      <circle cx="14" cy="16" r="3" fill="#0F766E"/>
+      <text x="24" y="19.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">SELF-CHECK PRIMITIVES</text>
+      <text x="208" y="19.5" class="mono" font-size="8" font-weight="700" fill="#0F766E" text-anchor="end">Δ 1.5%</text>
 
-  <!-- Node 6: Continuation Verification (x=536, y=192, w=172, h=64) -->
-  <rect x="536" y="192" width="172" height="64" rx="6" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1"/>
-  <rect x="544" y="200" width="42" height="12" rx="2" fill="none" stroke="#2E5AA8" stroke-opacity="0.50" stroke-width="0.8"/>
-  <text x="565" y="209" fill="#2E5AA8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.5" font-weight="600" text-anchor="middle" letter-spacing="0.08em">VERIFY</text>
-  <text x="622" y="231" fill="#2D3142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Verify Resume</text>
-  <text x="622" y="247" fill="#2E5AA8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle">continuation check</text>
+      <!-- Cell 2 -->
+      <circle cx="232" cy="16" r="3" fill="#D9381E" class="led-live"/>
+      <text x="242" y="19.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">6D SAFE-CORE BENCH</text>
+      <text x="426" y="19.5" class="mono" font-size="8" font-weight="700" fill="#D9381E" text-anchor="end">IROS '26</text>
 
-  <!-- 4. Bottom Legend Strip -->
-  <line x1="536" y1="272" x2="1160" y2="272" stroke="#2D3142" stroke-opacity="0.12" stroke-width="0.8"/>
-  <text x="536" y="290" fill="#4F5D75" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="600" letter-spacing="0.14em">LEGEND</text>
+      <!-- Cell 3 -->
+      <circle cx="14" cy="48" r="3" fill="#1D4ED8"/>
+      <text x="24" y="51.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">QUAD FIELD OPS (30KG)</text>
+      <text x="208" y="51.5" class="mono" font-size="8" font-weight="700" fill="#1D4ED8" text-anchor="end">RRC #2</text>
 
-  <line x1="600" y1="287" x2="620" y2="287" stroke="#4F5D75" stroke-width="1.4"/>
-  <text x="628" y="290" fill="#4F5D75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5">Nominal execution</text>
+      <!-- Cell 4 -->
+      <circle cx="232" cy="48" r="3" fill="#0F766E"/>
+      <text x="242" y="51.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">UR5 + 29-DOF SIM2SIM</text>
+      <text x="426" y="51.5" class="mono" font-size="8" font-weight="700" fill="#475569" text-anchor="end">ONLINE</text>
+    </g>
+  </g>
 
-  <line x1="756" y1="287" x2="776" y2="287" stroke="#BF4520" stroke-width="1.4" stroke-dasharray="4,3"/>
-  <text x="784" y="290" fill="#4F5D75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5">Deviation &amp; recovery</text>
+  <!-- Vertical Instrument Bus Divider -->
+  <line x1="500" y1="40" x2="500" y2="426" stroke="#0F172A" stroke-opacity="0.12" stroke-width="1"/>
 
-  <line x1="932" y1="287" x2="952" y2="287" stroke="#2E5AA8" stroke-width="1.4"/>
-  <text x="960" y="290" fill="#4F5D75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5">Verified continuation</text>
+  <!-- ==================== 2. RIGHT COLUMN: PHASE-SPACE SCOPE + LYAPUNOV OSCILLOSCOPE ==================== -->
+  <g>
+    <!-- Upper Scope Panel: Phase-Space Manifold (y=64..318) -->
+    <rect x="524" y="64" width="648" height="252" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="524" y="64" width="648" height="24" rx="5" fill="#F8FAFC"/>
+    <line x1="524" y1="88" x2="1172" y2="88" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="538" y="79.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A" letter-spacing="0.11em">SCOPE.A // PHASE-SPACE MANIFOLD Ω(π₀) &amp; POLICY-AWARE RECOVERY</text>
+    <text x="1158" y="79.5" class="mono" font-size="8" font-weight="600" fill="#1D4ED8" text-anchor="end">500 HZ TELEMETRY</text>
+
+    <!-- Animated Vertical Scanner Beam -->
+    <line x1="556" y1="90" x2="556" y2="314" stroke="#1D4ED8" stroke-opacity="0.14" stroke-width="1.5" class="scope-scan"/>
+
+    <!-- Rotating SO(3) Gimbal Reticle in Top-Right of Scope (Redundant Precision UI!) -->
+    <g transform="translate(1126, 112)">
+      <circle cx="0" cy="0" r="18" fill="#FAF9F5" stroke="#CBD5E1" stroke-width="0.9"/>
+      <circle cx="0" cy="0" r="13" fill="none" stroke="#0F172A" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="3 2">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+      </circle>
+      <ellipse cx="0" cy="0" rx="16" ry="6" fill="none" stroke="#1D4ED8" stroke-opacity="0.38" stroke-width="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
+      </ellipse>
+      <line x1="-20" y1="0" x2="20" y2="0" stroke="#0F172A" stroke-opacity="0.15" stroke-width="0.7"/>
+      <line x1="0" y1="-20" x2="0" y2="20" stroke="#0F172A" stroke-opacity="0.15" stroke-width="0.7"/>
+      <circle cx="0" cy="0" r="2" fill="#D9381E"/>
+      <text x="-24" y="3" class="mono" font-size="6.8" font-weight="700" fill="#64748B" text-anchor="end">SO(3) LOCK</text>
+    </g>
+
+    <!-- Recovery Basin Contour -->
+    <ellipse cx="862" cy="246" rx="196" ry="56" fill="url(#recovery-field)"/>
+    <ellipse cx="862" cy="246" rx="176" ry="44" fill="none" stroke="#D9381E" stroke-opacity="0.18" stroke-width="0.9" stroke-dasharray="3 4"/>
+
+    <!-- Nominal Policy Manifold Tube Ω(π₀) -->
+    <path d="M 552 148 C 680 134, 786 158, 916 144 C 1006 134, 1072 140, 1140 138
+             L 1140 184 C 1072 186, 1006 180, 916 190 C 786 204, 680 180, 552 194 Z"
+          fill="url(#manifold-tube)" stroke="#1D4ED8" stroke-opacity="0.24" stroke-width="1"/>
+
+    <!-- Clean Non-Overlapping Tube Label on Far Left -->
+    <text x="556" y="138" class="mono" font-size="8" font-weight="700" fill="#1D4ED8" letter-spacing="0.06em">Ω(π₀) SAFE CORRIDOR</text>
+
+    <!-- Nominal & Recovery Trajectories -->
+    <path d="M 572 172 C 686 158, 790 182, 920 168 C 1008 158, 1070 164, 1126 162"
+          fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <path d="M 572 172 C 636 164, 692 165, 748 172"
+          fill="none" stroke="#0F172A" stroke-width="2.2"/>
+    <path d="M 956 167 C 1018 160, 1072 164, 1126 162"
+          fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+    <path d="M 572 172 C 686 158, 790 182, 920 168 C 1008 158, 1070 164, 1126 162"
+          fill="none" stroke="#1D4ED8" stroke-width="1.8" class="flow-nom" opacity="0.55"/>
+
+    <!-- Deviation Drop & Recovery Arc -->
+    <path d="M 748 172 C 774 178, 788 220, 814 247"
+          fill="none" stroke="#D9381E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+    <path d="M 820 252 C 874 278, 934 246, 954 174"
+          fill="none" stroke="#D9381E" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 820 252 C 874 278, 934 246, 954 174"
+          fill="none" stroke="#D9381E" stroke-width="2.2" class="flow-rec" marker-end="url(#arr-blue)"/>
+
+    <!-- LIVE FLYING STATE-VECTOR PARTICLE -->
+    <circle r="4.5" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.5">
+      <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#particle-loop"/>
+      </animateMotion>
+    </circle>
+
+    <!-- State Callout Boxes (Zero Overlap!) -->
+    <!-- 01: s0 Intent -->
+    <circle cx="572" cy="172" r="4.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+    <line x1="572" y1="178" x2="584" y2="206" stroke="#94A3B8" stroke-width="0.9"/>
+    <rect x="544" y="206" width="104" height="30" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="596" y="219" class="mono" font-size="8" font-weight="700" fill="#0F172A" text-anchor="middle">01 · s₀ INTENT</text>
+    <text x="596" y="230" class="mono" font-size="7.5" fill="#64748B" text-anchor="middle">Task + World Obs</text>
+
+    <!-- 02: Deviation Gate -->
+    <circle cx="748" cy="172" r="5" fill="#D9381E"/>
+    <circle cx="748" cy="172" r="9" fill="none" stroke="#D9381E" stroke-width="1.2">
+      <animate attributeName="r" values="5;16" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="748" y1="165" x2="762" y2="128" stroke="#D9381E" stroke-opacity="0.6" stroke-width="0.9"/>
+    <rect x="694" y="96" width="144" height="32" rx="3" fill="#FFF5F2" stroke="#D9381E" stroke-opacity="0.55" stroke-width="0.9"/>
+    <text x="766" y="109.5" class="mono" font-size="8" font-weight="700" fill="#D9381E" text-anchor="middle">02 · DEVIATION GATE !</text>
+    <text x="766" y="121" class="mono" font-size="7.5" fill="#7C2D12" text-anchor="middle">Self-Check: δ(s_t) &gt; τ</text>
+
+    <!-- 03: Policy-Aware Recovery -->
+    <circle cx="818" cy="250" r="5" fill="#FFFFFF" stroke="#D9381E" stroke-width="2.2"/>
+    <rect x="744" y="272" width="214" height="34" rx="3" fill="#FFFFFF" stroke="#D9381E" stroke-width="1.1"/>
+    <rect x="744" y="272" width="4.5" height="34" rx="1" fill="#D9381E"/>
+    <text x="853" y="286.5" class="mono" font-size="8" font-weight="700" fill="#0F172A" text-anchor="middle">03 · POLICY-AWARE RECOVERY π_rec</text>
+    <text x="853" y="298.5" class="mono" font-size="7.5" fill="#D9381E" text-anchor="middle">Steer OOD State Back to Dom(π₀)</text>
+
+    <!-- 04: Hand Back Verified -->
+    <circle cx="956" cy="167" r="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+    <line x1="956" y1="160" x2="960" y2="128" stroke="#1D4ED8" stroke-opacity="0.6" stroke-width="0.9"/>
+    <rect x="886" y="96" width="154" height="32" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-opacity="0.50" stroke-width="0.9"/>
+    <text x="963" y="109.5" class="mono" font-size="8" font-weight="700" fill="#1D4ED8" text-anchor="middle">04 · HAND BACK VERIFIED</text>
+    <text x="963" y="121" class="mono" font-size="7.5" fill="#1E3A8A" text-anchor="middle">Continuation Check ✓</text>
+
+    <!-- 05: Goal Reached -->
+    <circle cx="1126" cy="162" r="5.5" fill="#0F766E"/>
+    <line x1="1126" y1="169" x2="1114" y2="206" stroke="#0F766E" stroke-opacity="0.5" stroke-width="0.9"/>
+    <rect x="1056" y="206" width="102" height="30" rx="3" fill="#F0FDFA" stroke="#0F766E" stroke-opacity="0.50" stroke-width="0.9"/>
+    <text x="1107" y="219" class="mono" font-size="8" font-weight="700" fill="#0F766E" text-anchor="middle">05 · GOAL g*</text>
+    <text x="1107" y="230" class="mono" font-size="7.5" fill="#115E59" text-anchor="middle">Task Completed</text>
+
+    <!-- Lower Sub-Panel: Dual-Channel Residual & Confidence Oscilloscope (y=328..408) -->
+    <rect x="524" y="328" width="648" height="80" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+    <line x1="524" y1="348" x2="1172" y2="348" stroke="#E2E8F0" stroke-width="0.9"/>
+    <text x="538" y="341.5" class="mono" font-size="8" font-weight="700" fill="#0F172A" letter-spacing="0.10em">SCOPE.B // RESIDUAL RISK DRIFT e(t) &amp; CONTINUATION CONFIDENCE</text>
+    <text x="1158" y="341.5" class="mono" font-size="7.8" font-weight="700" fill="#0F766E" text-anchor="end">STATUS: CONVERGED [0.99]</text>
+
+    <!-- Threshold Line τ_crit -->
+    <line x1="540" y1="373" x2="1156" y2="373" stroke="#D9381E" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="3 3"/>
+
+    <!-- Baseline Zero Line -->
+    <line x1="540" y1="398" x2="1156" y2="398" stroke="#CBD5E1" stroke-width="0.8"/>
+
+    <!-- Oscilloscope Waveform: Stable -> Spike at t_fail (x=748) -> Damped Recovery -> Stable Lock -->
+    <path d="M 540 395 L 620 394 L 680 395 L 725 393 L 748 355 L 772 360 L 802 354 L 838 367 L 876 379 L 918 389 L 956 395 L 1040 395 L 1156 395"
+          fill="none" stroke="#D9381E" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Confidence Trace (Blue) -->
+    <path d="M 540 358 L 725 358 L 748 388 L 818 391 L 892 375 L 956 358 L 1156 358"
+          fill="none" stroke="#1D4ED8" stroke-opacity="0.70" stroke-width="1.3" stroke-dasharray="4 2"/>
+
+    <!-- Masked Waveform Event Labels -->
+    <rect x="542" y="366" width="84" height="12" rx="2" fill="#FFFFFF"/>
+    <text x="545" y="375" class="mono" font-size="7" font-weight="600" fill="#D9381E">τ_crit (FAIL GATE)</text>
+
+    <circle cx="748" cy="355" r="3" fill="#D9381E"/>
+    <rect x="808" y="350" width="76" height="12" rx="2" fill="#FFFFFF"/>
+    <text x="811" y="359" class="mono" font-size="7" font-weight="700" fill="#D9381E">SPIKE @ t_fail</text>
+
+    <circle cx="956" cy="358" r="3" fill="#0F766E"/>
+    <rect x="964" y="352" width="74" height="12" rx="2" fill="#FFFFFF"/>
+    <text x="967" y="361" class="mono" font-size="7" font-weight="700" fill="#0F766E">RESUME LOCK ✓</text>
+  </g>
+
+  <!-- ==================== 3. BOTTOM TELEMETRY FOOTER ==================== -->
+  <text x="24" y="444" class="mono" font-size="8.8" font-weight="600" fill="#475569" letter-spacing="0.08em">LOC // NANJING · GUANGZHOU · BEIJING</text>
+  <text x="600" y="444" class="mono" font-size="8.8" fill="#64748B" text-anchor="middle" letter-spacing="0.08em">BUS // ROS 2 · MOVEIT 2 · ISAACLAB · MUJOCO · OPENPI · LIBERO · PYTORCH · C++</text>
+  <text x="1176" y="444" class="mono" font-size="8.8" font-weight="700" fill="#0F172A" text-anchor="end" letter-spacing="0.08em">QUAN_0504@QQ.COM</text>
 </svg>
