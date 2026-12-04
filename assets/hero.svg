@@ -1,322 +1,199 @@
-<svg width="1200" height="464" viewBox="0 0 1200 464" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plate01-title plate01-desc">
-  <title id="plate01-title">Moquan Sha — Embodied AI Systems &amp; Closed-Loop Recovery Telemetry Console</title>
-  <desc id="plate01-desc">Light-theme precision robotics telemetry console for Moquan Sha, featuring an animated phase-space nominal manifold, live state-vector recovery particle, SO(3) pose reticle, and Lyapunov drift oscilloscope.</desc>
+<svg width="900" height="212" viewBox="0 0 900 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Moquan Sha — Embodied AI Systems: Observe, Recover, Continue</title>
+  <desc id="hero-desc">Warm cotton-paper frontispiece showing a nominal execution trajectory along a laminar manifold, diverging rollouts upon perturbation, and a damped terracotta recovery arc returning to verified continuation.</desc>
 
   <defs>
-    <linearGradient id="paper-bg" x1="0" y1="0" x2="1200" y2="464" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FAF9F5"/>
-      <stop offset="55%" stop-color="#F6F6F2"/>
-      <stop offset="100%" stop-color="#EFF2F6"/>
+    <linearGradient id="paper-base" x1="0" y1="0" x2="900" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCFBF8"/>
+      <stop offset="52%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F6F5"/>
     </linearGradient>
 
-    <linearGradient id="manifold-tube" x1="556" y1="145" x2="1144" y2="145" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.06"/>
-      <stop offset="50%" stop-color="#1D4ED8" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.10"/>
-    </linearGradient>
-
-    <radialGradient id="recovery-field" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(862 246) rotate(-6) scale(195 76)">
-      <stop offset="0%" stop-color="#D9381E" stop-opacity="0.10"/>
-      <stop offset="70%" stop-color="#D9381E" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#D9381E" stop-opacity="0"/>
+    <radialGradient id="morning-warmth" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(136 24) scale(360 158)">
+      <stop offset="0%" stop-color="#FFF2E2" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFF2E2" stop-opacity="0"/>
     </radialGradient>
 
-    <pattern id="minor-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#0F172A" stroke-opacity="0.035" stroke-width="0.7"/>
-    </pattern>
-    <pattern id="major-grid" width="100" height="100" patternUnits="userSpaceOnUse">
-      <rect width="100" height="100" fill="url(#minor-grid)"/>
-      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#0F172A" stroke-opacity="0.07" stroke-width="0.9"/>
-    </pattern>
+    <radialGradient id="celadon-air" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(744 108) scale(310 142)">
+      <stop offset="0%" stop-color="#E4F1EF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#E4F1EF" stop-opacity="0"/>
+    </radialGradient>
 
-    <marker id="arr-blue" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
-      <path d="M0,0.5 L6.5,3 L0,5.5 Z" fill="#1D4ED8"/>
-    </marker>
-    <marker id="arr-red" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
-      <path d="M0,0.5 L6.5,3 L0,5.5 Z" fill="#D9381E"/>
-    </marker>
-    <marker id="arr-teal" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
-      <path d="M0,0.5 L6.5,3 L0,5.5 Z" fill="#0F766E"/>
-    </marker>
+    <linearGradient id="manifold-fade" x1="56" y1="0" x2="844" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B4D5C" stop-opacity="0.03"/>
+      <stop offset="28%" stop-color="#1B4D5C" stop-opacity="0.08"/>
+      <stop offset="72%" stop-color="#1B4D5C" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#1B4D5C" stop-opacity="0.05"/>
+    </linearGradient>
 
-    <!-- Full Closed-Loop Particle Path: s0 -> t_fail -> s_fail -> s_handback -> g* -->
-    <path id="particle-loop" d="M 572 172 C 636 164, 692 165, 748 172 C 774 178, 788 220, 818 250 C 874 278, 934 246, 956 167 C 1018 160, 1072 164, 1126 162"/>
+    <linearGradient id="manifold-outer-fade" x1="250" y1="0" x2="844" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B4D5C" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#1B4D5C" stop-opacity="0.06"/>
+      <stop offset="80%" stop-color="#1B4D5C" stop-opacity="0.075"/>
+      <stop offset="100%" stop-color="#1B4D5C" stop-opacity="0.035"/>
+    </linearGradient>
+
+    <linearGradient id="divergent-up" x1="348" y1="104" x2="594" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5C6E79" stop-opacity="0.36"/>
+      <stop offset="62%" stop-color="#5C6E79" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5C6E79" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="divergent-low" x1="484" y1="127" x2="662" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7D625B" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#7D625B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#7D625B" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="sheen-grad" x1="56" y1="110" x2="844" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F3A44" stop-opacity="0.45"/>
+      <stop offset="48%" stop-color="#C84B31" stop-opacity="0.74"/>
+      <stop offset="85%" stop-color="#1B5E63" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#1B5E63" stop-opacity="0.25"/>
+    </linearGradient>
 
     <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif; }
-      .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Songti SC', serif; }
-      .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", sans-serif;
+      }
+      .serif {
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Songti SC", serif;
+      }
 
-      @keyframes flowDash {
-        from { stroke-dashoffset: 220; }
-        to   { stroke-dashoffset: 0; }
+      @keyframes damped-sheen {
+        0% {
+          stroke-dashoffset: 110;
+          opacity: 0;
+        }
+        8% {
+          opacity: 0.62;
+        }
+        68% {
+          opacity: 0.62;
+        }
+        78%, 100% {
+          stroke-dashoffset: -920;
+          opacity: 0;
+        }
       }
-      @keyframes blinkLed {
-        0%, 100% { opacity: 1; }
-        50%      { opacity: 0.25; }
+
+      @keyframes tidal-breath {
+        0%, 100% {
+          opacity: 0.16;
+        }
+        50% {
+          opacity: 0.36;
+        }
       }
-      @keyframes sweepScan {
-        0%   { transform: translateX(0px); opacity: 0; }
-        12%  { opacity: 0.75; }
-        88%  { opacity: 0.75; }
-        100% { transform: translateX(576px); opacity: 0; }
+
+      .trajectory-sheen {
+        stroke-dasharray: 92 1000;
+        animation: damped-sheen 9.6s cubic-bezier(0.32, 0.04, 0.24, 1) infinite;
       }
-      .flow-nom { stroke-dasharray: 9 7; animation: flowDash 6s linear infinite; }
-      .flow-rec { stroke-dasharray: 11 7; animation: flowDash 4s linear infinite; }
-      .led-live { animation: blinkLed 2.1s ease-in-out infinite; }
-      .led-alt  { animation: blinkLed 1.6s ease-in-out 0.8s infinite; }
-      .scope-scan { animation: sweepScan 5.2s linear infinite; }
+
+      .halo-recover {
+        animation: tidal-breath 8.4s ease-in-out infinite;
+      }
+
+      .halo-verify {
+        animation: tidal-breath 8.4s ease-in-out 2.6s infinite;
+      }
 
       @media (prefers-reduced-motion: reduce) {
-        .flow-nom, .flow-rec, .led-live, .led-alt, .scope-scan { animation: none; }
+        .trajectory-sheen {
+          animation: none;
+          opacity: 0;
+        }
+        .halo-recover,
+        .halo-verify {
+          animation: none;
+          opacity: 0.24;
+        }
       }
     </style>
   </defs>
 
-  <!-- ==================== 0. PRECISION CHASSIS & VERNIER RULER ==================== -->
-  <rect x="0" y="0" width="1200" height="464" rx="12" fill="url(#paper-bg)"/>
-  <rect x="0" y="0" width="1200" height="464" rx="12" fill="url(#major-grid)"/>
-  <rect x="0.75" y="0.75" width="1198.5" height="462.5" rx="11.25" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
-  <rect x="10" y="10" width="1180" height="444" rx="7" fill="none" stroke="#0F172A" stroke-opacity="0.10" stroke-width="0.9"/>
+  <!-- 1. Warm Cotton-Paper Card & Subtle Morning Bevel -->
+  <rect x="0.5" y="0.5" width="899" height="211" rx="14" fill="url(#paper-base)"/>
+  <rect x="0.5" y="0.5" width="899" height="211" rx="14" fill="url(#morning-warmth)"/>
+  <rect x="0.5" y="0.5" width="899" height="211" rx="14" fill="url(#celadon-air)"/>
+  <rect x="0.5" y="0.5" width="899" height="211" rx="14" fill="none" stroke="#E2E4DF" stroke-width="1"/>
+  <rect x="1.5" y="1.5" width="897" height="209" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.84" stroke-width="1"/>
 
-  <!-- Top & Bottom Telemetry Chrome Bars -->
-  <rect x="10" y="10" width="1180" height="30" rx="6" fill="#FFFFFF" fill-opacity="0.65"/>
-  <line x1="10" y1="40" x2="1190" y2="40" stroke="#0F172A" stroke-opacity="0.12" stroke-width="0.9"/>
-  <line x1="10" y1="426" x2="1190" y2="426" stroke="#0F172A" stroke-opacity="0.12" stroke-width="0.9"/>
-
-  <!-- Vernier Millimeter Ruler Ticks along Top Sub-Rail (y=40..45) -->
-  <g stroke="#0F172A" stroke-opacity="0.22" stroke-width="0.8">
-    <path d="M100 40v6 M200 40v6 M300 40v6 M400 40v6 M500 40v6 M600 40v6 M700 40v6 M800 40v6 M900 40v6 M1000 40v6 M1100 40v6"/>
-    <path d="M50 40v3.5 M150 40v3.5 M250 40v3.5 M350 40v3.5 M450 40v3.5 M550 40v3.5 M650 40v3.5 M750 40v3.5 M850 40v3.5 M950 40v3.5 M1050 40v3.5 M1150 40v3.5"/>
-  </g>
-  <g class="mono" font-size="7" fill="#94A3B8">
-    <text x="103" y="48">0100</text>
-    <text x="303" y="48">0300</text>
-    <text x="603" y="48">0600</text>
-    <text x="903" y="48">0900</text>
-    <text x="1103" y="48">1100</text>
+  <!-- 2. Underglaze Basin-of-Attraction Laminar Contours (Symmetric x=56..844) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 252 91 C 428 87, 614 82.5, 844 80" stroke="url(#manifold-outer-fade)" stroke-width="0.65"/>
+    <path d="M 56 104 C 264 97.5, 554 91.5, 844 87.5" stroke="url(#manifold-fade)" stroke-width="0.7"/>
+    <path d="M 56 116.5 C 264 110.5, 554 104.5, 844 100.5" stroke="url(#manifold-fade)" stroke-width="0.7"/>
+    <path d="M 252 119.5 C 428 115, 614 109.5, 844 106.5" stroke="url(#manifold-outer-fade)" stroke-width="0.65"/>
+    <!-- Ghost Nominal Centerline Across Perturbation Span -->
+    <path d="M 334 104 C 468 101.2, 608 98.8, 748 96" stroke="#1F3A44" stroke-opacity="0.14" stroke-width="0.85" stroke-dasharray="2.5 3.5"/>
   </g>
 
-  <!-- Top Telemetry Status Bar -->
-  <circle cx="28" cy="25" r="3.8" fill="#D9381E" class="led-live"/>
-  <circle cx="40" cy="25" r="3.8" fill="#0F766E" class="led-alt"/>
-  <text x="54" y="28.5" class="mono" font-size="9.5" font-weight="700" fill="#0F172A" letter-spacing="0.11em">SYS.PLATE // 01 — EMBODIED AUTONOMY &amp; RECOVERY CONSOLE</text>
-  <text x="532" y="28.5" class="mono" font-size="9" fill="#64748B" letter-spacing="0.09em">REV 2026.12 · MODE: FAIL-CLOSED · LATENCY: REALTIME</text>
-
-  <!-- Top-Right Redundant Barcode & Serial Stamp -->
-  <g transform="translate(996, 16)">
-    <path d="M0 2v16 M3 2v16 M5 2v16 M9 2v16 M11 2v16 M15 2v16 M19 2v16 M21 2v16 M24 2v16 M28 2v16 M30 2v16 M35 2v16 M38 2v16 M40 2v16 M44 2v16" stroke="#0F172A" stroke-opacity="0.65" stroke-width="1.2"/>
-    <text x="52" y="9" class="mono" font-size="7.5" font-weight="700" fill="#0F172A" letter-spacing="0.08em">SN // MQS-2027-PHD</text>
-    <text x="52" y="18" class="mono" font-size="7.5" fill="#64748B" letter-spacing="0.06em">CLASS-A RF · VERIFIED</text>
+  <!-- 3. Unrecovered Rollout Filaments (Diverging into empty air, clearly legible) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 348 104 C 410 101, 476 80, 582 60" stroke="url(#divergent-up)" stroke-width="0.85" stroke-dasharray="3.2 2.6"/>
+    <path d="M 372 107 C 434 106, 500 89, 604 73" stroke="url(#divergent-up)" stroke-width="0.8"/>
+    <path d="M 484 127 C 538 129, 594 138, 662 148" stroke="url(#divergent-low)" stroke-width="0.8" stroke-dasharray="2.8 2.6"/>
   </g>
 
-  <!-- Corner Fiducial Crosshairs -->
-  <g stroke="#0F172A" stroke-opacity="0.35" stroke-width="1">
-    <path d="M20 56 H30 M25 51 V61"/>
-    <path d="M1170 56 H1180 M1175 51 V61"/>
-    <path d="M20 412 H30 M25 407 V417"/>
-    <path d="M1170 412 H1180 M1175 407 V417"/>
+  <!-- 4. Primary Closed-Loop Trajectory (Symmetric x=56..844) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Segment A: Nominal Execution -->
+    <path d="M 56 110 C 86 109.3, 116 108.6, 146 108 C 210 106.2, 274 104, 334 104" stroke="#1F3A44" stroke-width="1.8"/>
+    <!-- Segment B: Detected Off-Manifold Deviation -->
+    <path d="M 334 104 C 382 104, 414 127, 464 127" stroke="#B6533B" stroke-width="1.55" stroke-dasharray="4 3.5"/>
+    <!-- Segment C: Policy-Aware Damped Recovery Arc -->
+    <path d="M 464 127 C 552 127, 638 98.2, 748 96" stroke="#C84B31" stroke-width="1.95"/>
+    <!-- Segment D: Verified Continuation along Nominal Manifold -->
+    <path d="M 748 96 C 780 95.4, 812 94.8, 844 94.2" stroke="#1B5E63" stroke-width="1.8"/>
+    <path d="M 838.8 91.5 L 844.5 94.2 L 839 97.1" stroke="#1B5E63" stroke-width="1.45"/>
+
+    <!-- Recovery Basin Harmonic Contour (Whisper-Fine Parallel Echo) -->
+    <path d="M 464 132.5 C 554 132.5, 640 102.8, 748 100.5" stroke="#C84B31" stroke-opacity="0.15" stroke-width="0.7"/>
+
+    <!-- Slow Over-Damped Gliding Sheen (9.6s cycle with 2.1s quiet pause) -->
+    <path pathLength="1000" class="trajectory-sheen"
+          d="M 56 110 C 86 109.3, 116 108.6, 146 108 C 210 106.2, 274 104, 334 104 C 382 104, 414 127, 464 127 C 552 127, 638 98.2, 748 96 C 780 95.4, 812 94.8, 844 94.2"
+          stroke="url(#sheen-grad)" stroke-width="2.4"/>
   </g>
 
-  <!-- ==================== 1. LEFT COLUMN: IDENTITY + REDUNDANT SPEC HUD ==================== -->
+  <!-- 5. Precision Concentric Anchor Reticles -->
+  <!-- Anchor 1: World State (146, 108) -->
   <g>
-    <!-- Dossier Header Chip -->
-    <rect x="40" y="64" width="436" height="24" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-    <rect x="40" y="64" width="5" height="24" rx="1" fill="#0F172A"/>
-    <text x="54" y="79.5" class="mono" font-size="9" font-weight="700" fill="#0F172A" letter-spacing="0.08em">DOSSIER // SEU (IE + ENG) · HKUST(GZ) PAIRS · PREV. CASIA</text>
-    <text x="466" y="79.5" class="mono" font-size="8.5" font-weight="700" fill="#0F766E" text-anchor="end">[ACTIVE]</text>
-
-    <!-- Monumental Name -->
-    <text x="38" y="138" class="sans" font-size="45" font-weight="800" fill="#0F172A" letter-spacing="-0.035em">MOQUAN SHA</text>
-    <text x="368" y="135" class="serif" font-size="24" font-weight="600" fill="#334155" letter-spacing="0.04em">沙漠泉</text>
-
-    <!-- Role Classification Line -->
-    <text x="40" y="164" class="mono" font-size="11" font-weight="700" fill="#D9381E" letter-spacing="0.07em">EMBODIED AI SYSTEMS  //  FAILURE RECOVERY  //  SIM-TO-REAL</text>
-
-    <!-- Research Manifesto Plate -->
-    <rect x="40" y="182" width="436" height="86" rx="5" fill="#FFFFFF" fill-opacity="0.90" stroke="#CBD5E1" stroke-width="1"/>
-    <line x1="40" y1="182" x2="40" y2="268" stroke="#D9381E" stroke-width="3.2"/>
-    <text x="466" y="196" class="mono" font-size="7.5" fill="#94A3B8" text-anchor="end">THESIS.01</text>
-    <text x="56" y="207" class="serif" font-size="15" font-style="italic" fill="#475569">“Most robot demos are engineered for the first rollout.</text>
-    <text x="56" y="230" class="sans" font-size="13.8" font-weight="700" fill="#0F172A">I build the closed-loop harness for everything that</text>
-    <text x="56" y="251" class="sans" font-size="13.8" font-weight="700" fill="#0F172A">happens the instant reality breaks the plan.”</text>
-
-    <!-- Mathematical Control Law Box -->
-    <rect x="40" y="280" width="436" height="52" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-    <rect x="40" y="280" width="436" height="17" rx="3" fill="#F1F5F9"/>
-    <text x="50" y="291.5" class="mono" font-size="8" font-weight="700" fill="#475569" letter-spacing="0.10em">FORMAL EXECUTION CONTRACT // AGENT HARNESS</text>
-    <text x="466" y="291.5" class="mono" font-size="8" fill="#1D4ED8" text-anchor="end">EQ. (1)</text>
-    <text x="258" y="319" class="mono" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">s_t ∉ Ω(π₀)  ──▶  π_rec(a | s_t)  ──▶  Verify(s′ ∈ Dom(π₀))</text>
-
-    <!-- Redundant Subsystem Status LED Matrix (4×2 Hardware Readout) -->
-    <g transform="translate(40, 344)">
-      <rect x="0" y="0" width="436" height="64" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-      <line x1="0" y1="32" x2="436" y2="32" stroke="#E2E8F0" stroke-width="0.9"/>
-      <line x1="218" y1="0" x2="218" y2="64" stroke="#E2E8F0" stroke-width="0.9"/>
-
-      <!-- Cell 1 -->
-      <circle cx="14" cy="16" r="3" fill="#0F766E"/>
-      <text x="24" y="19.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">SELF-CHECK PRIMITIVES</text>
-      <text x="208" y="19.5" class="mono" font-size="8" font-weight="700" fill="#0F766E" text-anchor="end">Δ 1.5%</text>
-
-      <!-- Cell 2 -->
-      <circle cx="232" cy="16" r="3" fill="#D9381E" class="led-live"/>
-      <text x="242" y="19.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">6D SAFE-CORE BENCH</text>
-      <text x="426" y="19.5" class="mono" font-size="8" font-weight="700" fill="#D9381E" text-anchor="end">IROS '26</text>
-
-      <!-- Cell 3 -->
-      <circle cx="14" cy="48" r="3" fill="#1D4ED8"/>
-      <text x="24" y="51.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">QUAD FIELD OPS (30KG)</text>
-      <text x="208" y="51.5" class="mono" font-size="8" font-weight="700" fill="#1D4ED8" text-anchor="end">RRC #2</text>
-
-      <!-- Cell 4 -->
-      <circle cx="232" cy="48" r="3" fill="#0F766E"/>
-      <text x="242" y="51.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A">UR5 + 29-DOF SIM2SIM</text>
-      <text x="426" y="51.5" class="mono" font-size="8" font-weight="700" fill="#475569" text-anchor="end">ONLINE</text>
-    </g>
+    <circle cx="146" cy="108" r="7.5" fill="none" stroke="#1F3A44" stroke-opacity="0.20" stroke-width="0.8"/>
+    <circle cx="146" cy="108" r="3.4" fill="#FAF8F4" stroke="#1F3A44" stroke-width="1.65"/>
   </g>
 
-  <!-- Vertical Instrument Bus Divider -->
-  <line x1="500" y1="40" x2="500" y2="426" stroke="#0F172A" stroke-opacity="0.12" stroke-width="1"/>
-
-  <!-- ==================== 2. RIGHT COLUMN: PHASE-SPACE SCOPE + LYAPUNOV OSCILLOSCOPE ==================== -->
+  <!-- Anchor 2: Diagnosis & Recovery Trigger (464, 127 — Focal Terracotta Jewel) -->
   <g>
-    <!-- Upper Scope Panel: Phase-Space Manifold (y=64..318) -->
-    <rect x="524" y="64" width="648" height="252" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.2"/>
-    <rect x="524" y="64" width="648" height="24" rx="5" fill="#F8FAFC"/>
-    <line x1="524" y1="88" x2="1172" y2="88" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="538" y="79.5" class="mono" font-size="8.5" font-weight="700" fill="#0F172A" letter-spacing="0.11em">SCOPE.A // PHASE-SPACE MANIFOLD Ω(π₀) &amp; POLICY-AWARE RECOVERY</text>
-    <text x="1158" y="79.5" class="mono" font-size="8" font-weight="600" fill="#1D4ED8" text-anchor="end">500 HZ TELEMETRY</text>
-
-    <!-- Animated Vertical Scanner Beam -->
-    <line x1="556" y1="90" x2="556" y2="314" stroke="#1D4ED8" stroke-opacity="0.14" stroke-width="1.5" class="scope-scan"/>
-
-    <!-- Rotating SO(3) Gimbal Reticle in Top-Right of Scope (Redundant Precision UI!) -->
-    <g transform="translate(1126, 112)">
-      <circle cx="0" cy="0" r="18" fill="#FAF9F5" stroke="#CBD5E1" stroke-width="0.9"/>
-      <circle cx="0" cy="0" r="13" fill="none" stroke="#0F172A" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="3 2">
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
-      </circle>
-      <ellipse cx="0" cy="0" rx="16" ry="6" fill="none" stroke="#1D4ED8" stroke-opacity="0.38" stroke-width="0.8">
-        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
-      </ellipse>
-      <line x1="-20" y1="0" x2="20" y2="0" stroke="#0F172A" stroke-opacity="0.15" stroke-width="0.7"/>
-      <line x1="0" y1="-20" x2="0" y2="20" stroke="#0F172A" stroke-opacity="0.15" stroke-width="0.7"/>
-      <circle cx="0" cy="0" r="2" fill="#D9381E"/>
-      <text x="-24" y="3" class="mono" font-size="6.8" font-weight="700" fill="#64748B" text-anchor="end">SO(3) LOCK</text>
-    </g>
-
-    <!-- Recovery Basin Contour -->
-    <ellipse cx="862" cy="246" rx="196" ry="56" fill="url(#recovery-field)"/>
-    <ellipse cx="862" cy="246" rx="176" ry="44" fill="none" stroke="#D9381E" stroke-opacity="0.18" stroke-width="0.9" stroke-dasharray="3 4"/>
-
-    <!-- Nominal Policy Manifold Tube Ω(π₀) -->
-    <path d="M 552 148 C 680 134, 786 158, 916 144 C 1006 134, 1072 140, 1140 138
-             L 1140 184 C 1072 186, 1006 180, 916 190 C 786 204, 680 180, 552 194 Z"
-          fill="url(#manifold-tube)" stroke="#1D4ED8" stroke-opacity="0.24" stroke-width="1"/>
-
-    <!-- Clean Non-Overlapping Tube Label on Far Left -->
-    <text x="556" y="138" class="mono" font-size="8" font-weight="700" fill="#1D4ED8" letter-spacing="0.06em">Ω(π₀) SAFE CORRIDOR</text>
-
-    <!-- Nominal & Recovery Trajectories -->
-    <path d="M 572 172 C 686 158, 790 182, 920 168 C 1008 158, 1070 164, 1126 162"
-          fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="3 3"/>
-    <path d="M 572 172 C 636 164, 692 165, 748 172"
-          fill="none" stroke="#0F172A" stroke-width="2.2"/>
-    <path d="M 956 167 C 1018 160, 1072 164, 1126 162"
-          fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr-teal)"/>
-    <path d="M 572 172 C 686 158, 790 182, 920 168 C 1008 158, 1070 164, 1126 162"
-          fill="none" stroke="#1D4ED8" stroke-width="1.8" class="flow-nom" opacity="0.55"/>
-
-    <!-- Deviation Drop & Recovery Arc -->
-    <path d="M 748 172 C 774 178, 788 220, 814 247"
-          fill="none" stroke="#D9381E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
-    <path d="M 820 252 C 874 278, 934 246, 954 174"
-          fill="none" stroke="#D9381E" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
-    <path d="M 820 252 C 874 278, 934 246, 954 174"
-          fill="none" stroke="#D9381E" stroke-width="2.2" class="flow-rec" marker-end="url(#arr-blue)"/>
-
-    <!-- LIVE FLYING STATE-VECTOR PARTICLE -->
-    <circle r="4.5" fill="#D9381E" stroke="#FFFFFF" stroke-width="1.5">
-      <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
-        <mpath href="#particle-loop"/>
-      </animateMotion>
-    </circle>
-
-    <!-- State Callout Boxes (Zero Overlap!) -->
-    <!-- 01: s0 Intent -->
-    <circle cx="572" cy="172" r="4.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
-    <line x1="572" y1="178" x2="584" y2="206" stroke="#94A3B8" stroke-width="0.9"/>
-    <rect x="544" y="206" width="104" height="30" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
-    <text x="596" y="219" class="mono" font-size="8" font-weight="700" fill="#0F172A" text-anchor="middle">01 · s₀ INTENT</text>
-    <text x="596" y="230" class="mono" font-size="7.5" fill="#64748B" text-anchor="middle">Task + World Obs</text>
-
-    <!-- 02: Deviation Gate -->
-    <circle cx="748" cy="172" r="5" fill="#D9381E"/>
-    <circle cx="748" cy="172" r="9" fill="none" stroke="#D9381E" stroke-width="1.2">
-      <animate attributeName="r" values="5;16" dur="2.1s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.8;0" dur="2.1s" repeatCount="indefinite"/>
-    </circle>
-    <line x1="748" y1="165" x2="762" y2="128" stroke="#D9381E" stroke-opacity="0.6" stroke-width="0.9"/>
-    <rect x="694" y="96" width="144" height="32" rx="3" fill="#FFF5F2" stroke="#D9381E" stroke-opacity="0.55" stroke-width="0.9"/>
-    <text x="766" y="109.5" class="mono" font-size="8" font-weight="700" fill="#D9381E" text-anchor="middle">02 · DEVIATION GATE !</text>
-    <text x="766" y="121" class="mono" font-size="7.5" fill="#7C2D12" text-anchor="middle">Self-Check: δ(s_t) &gt; τ</text>
-
-    <!-- 03: Policy-Aware Recovery -->
-    <circle cx="818" cy="250" r="5" fill="#FFFFFF" stroke="#D9381E" stroke-width="2.2"/>
-    <rect x="744" y="272" width="214" height="34" rx="3" fill="#FFFFFF" stroke="#D9381E" stroke-width="1.1"/>
-    <rect x="744" y="272" width="4.5" height="34" rx="1" fill="#D9381E"/>
-    <text x="853" y="286.5" class="mono" font-size="8" font-weight="700" fill="#0F172A" text-anchor="middle">03 · POLICY-AWARE RECOVERY π_rec</text>
-    <text x="853" y="298.5" class="mono" font-size="7.5" fill="#D9381E" text-anchor="middle">Steer OOD State Back to Dom(π₀)</text>
-
-    <!-- 04: Hand Back Verified -->
-    <circle cx="956" cy="167" r="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
-    <line x1="956" y1="160" x2="960" y2="128" stroke="#1D4ED8" stroke-opacity="0.6" stroke-width="0.9"/>
-    <rect x="886" y="96" width="154" height="32" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-opacity="0.50" stroke-width="0.9"/>
-    <text x="963" y="109.5" class="mono" font-size="8" font-weight="700" fill="#1D4ED8" text-anchor="middle">04 · HAND BACK VERIFIED</text>
-    <text x="963" y="121" class="mono" font-size="7.5" fill="#1E3A8A" text-anchor="middle">Continuation Check ✓</text>
-
-    <!-- 05: Goal Reached -->
-    <circle cx="1126" cy="162" r="5.5" fill="#0F766E"/>
-    <line x1="1126" y1="169" x2="1114" y2="206" stroke="#0F766E" stroke-opacity="0.5" stroke-width="0.9"/>
-    <rect x="1056" y="206" width="102" height="30" rx="3" fill="#F0FDFA" stroke="#0F766E" stroke-opacity="0.50" stroke-width="0.9"/>
-    <text x="1107" y="219" class="mono" font-size="8" font-weight="700" fill="#0F766E" text-anchor="middle">05 · GOAL g*</text>
-    <text x="1107" y="230" class="mono" font-size="7.5" fill="#115E59" text-anchor="middle">Task Completed</text>
-
-    <!-- Lower Sub-Panel: Dual-Channel Residual & Confidence Oscilloscope (y=328..408) -->
-    <rect x="524" y="328" width="648" height="80" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
-    <line x1="524" y1="348" x2="1172" y2="348" stroke="#E2E8F0" stroke-width="0.9"/>
-    <text x="538" y="341.5" class="mono" font-size="8" font-weight="700" fill="#0F172A" letter-spacing="0.10em">SCOPE.B // RESIDUAL RISK DRIFT e(t) &amp; CONTINUATION CONFIDENCE</text>
-    <text x="1158" y="341.5" class="mono" font-size="7.8" font-weight="700" fill="#0F766E" text-anchor="end">STATUS: CONVERGED [0.99]</text>
-
-    <!-- Threshold Line τ_crit -->
-    <line x1="540" y1="373" x2="1156" y2="373" stroke="#D9381E" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="3 3"/>
-
-    <!-- Baseline Zero Line -->
-    <line x1="540" y1="398" x2="1156" y2="398" stroke="#CBD5E1" stroke-width="0.8"/>
-
-    <!-- Oscilloscope Waveform: Stable -> Spike at t_fail (x=748) -> Damped Recovery -> Stable Lock -->
-    <path d="M 540 395 L 620 394 L 680 395 L 725 393 L 748 355 L 772 360 L 802 354 L 838 367 L 876 379 L 918 389 L 956 395 L 1040 395 L 1156 395"
-          fill="none" stroke="#D9381E" stroke-width="1.6" stroke-linejoin="round"/>
-    <!-- Confidence Trace (Blue) -->
-    <path d="M 540 358 L 725 358 L 748 388 L 818 391 L 892 375 L 956 358 L 1156 358"
-          fill="none" stroke="#1D4ED8" stroke-opacity="0.70" stroke-width="1.3" stroke-dasharray="4 2"/>
-
-    <!-- Masked Waveform Event Labels -->
-    <rect x="542" y="366" width="84" height="12" rx="2" fill="#FFFFFF"/>
-    <text x="545" y="375" class="mono" font-size="7" font-weight="600" fill="#D9381E">τ_crit (FAIL GATE)</text>
-
-    <circle cx="748" cy="355" r="3" fill="#D9381E"/>
-    <rect x="808" y="350" width="76" height="12" rx="2" fill="#FFFFFF"/>
-    <text x="811" y="359" class="mono" font-size="7" font-weight="700" fill="#D9381E">SPIKE @ t_fail</text>
-
-    <circle cx="956" cy="358" r="3" fill="#0F766E"/>
-    <rect x="964" y="352" width="74" height="12" rx="2" fill="#FFFFFF"/>
-    <text x="967" y="361" class="mono" font-size="7" font-weight="700" fill="#0F766E">RESUME LOCK ✓</text>
+    <circle cx="464" cy="127" r="8.8" fill="none" stroke="#C84B31" stroke-width="0.85" stroke-dasharray="2.6 2.2" class="halo-recover"/>
+    <circle cx="464" cy="127" r="3.8" fill="#C84B31" stroke="#FAF8F4" stroke-width="1.1"/>
   </g>
 
-  <!-- ==================== 3. BOTTOM TELEMETRY FOOTER ==================== -->
-  <text x="24" y="444" class="mono" font-size="8.8" font-weight="600" fill="#475569" letter-spacing="0.08em">LOC // NANJING · GUANGZHOU · BEIJING</text>
-  <text x="600" y="444" class="mono" font-size="8.8" fill="#64748B" text-anchor="middle" letter-spacing="0.08em">BUS // ROS 2 · MOVEIT 2 · ISAACLAB · MUJOCO · OPENPI · LIBERO · PYTORCH · C++</text>
-  <text x="1176" y="444" class="mono" font-size="8.8" font-weight="700" fill="#0F172A" text-anchor="end" letter-spacing="0.08em">QUAN_0504@QQ.COM</text>
+  <!-- Anchor 3: Verified Continuation (748, 96) -->
+  <g>
+    <circle cx="748" cy="96" r="7.8" fill="none" stroke="#1B5E63" stroke-width="0.85" class="halo-verify"/>
+    <circle cx="748" cy="96" r="3.4" fill="#FAF8F4" stroke="#1B5E63" stroke-width="1.65"/>
+  </g>
+
+  <!-- 6. Editorial Typography (Standard Weights, >=12px Clearances, AA Contrast) -->
+  <text x="48" y="37" class="sans" font-size="11.5" font-weight="600" letter-spacing="2.1" fill="#636A74">EMBODIED AI SYSTEMS</text>
+  <text x="852" y="37" text-anchor="end" class="serif" font-size="12" font-style="italic" fill="#6B727D">closed-loop autonomy</text>
+
+  <text x="48" y="66" class="sans" font-size="25" font-weight="700" letter-spacing="-0.3" fill="#18181B">Observe<tspan fill="#9CA3AF" font-weight="400"> · </tspan>Recover<tspan fill="#9CA3AF" font-weight="400"> · </tspan>Continue</text>
+
+  <!-- Centered Node Labels (13.5px crisp legibility) -->
+  <text x="146" y="142" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#484E56">world state</text>
+  <text x="464" y="160" text-anchor="middle" class="sans" font-size="13.5" font-weight="600" fill="#9A3823">diagnosis &amp; recovery</text>
+  <text x="748" y="134" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#234F54">verified continuation</text>
+
+  <!-- 7. Baseline Hairline (y=177), Vernier Drop Ticks & AA-Contrast Colophon (y=196) -->
+  <line x1="48" y1="177" x2="852" y2="177" stroke="#18181B" stroke-opacity="0.11" stroke-width="1"/>
+  <line x1="146" y1="173.5" x2="146" y2="177" stroke="#1F3A44" stroke-opacity="0.28" stroke-width="1"/>
+  <line x1="464" y1="173.5" x2="464" y2="177" stroke="#C84B31" stroke-opacity="0.44" stroke-width="1"/>
+  <line x1="748" y1="173.5" x2="748" y2="177" stroke="#1B5E63" stroke-opacity="0.30" stroke-width="1"/>
+
+  <text x="48" y="196" class="sans" font-size="11.2" font-weight="500" letter-spacing="1.5" fill="#636A74">SIMULATION → ROBOT · RESEARCH → ENGINEERING</text>
+  <text x="852" y="196" text-anchor="end" class="serif" font-size="12" font-style="italic" fill="#636A74">nominal manifold &amp; policy-aware recovery</text>
 </svg>
